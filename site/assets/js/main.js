@@ -1,6 +1,41 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  // "Plan a Trip": contact options panel
+  const cta = document.querySelector('[data-contact]');
+  const pop = document.getElementById('contact-panel');
+  if (cta && pop) {
+    const cScrim = document.createElement('div');
+    cScrim.className = 'contact-scrim'; cScrim.setAttribute('aria-hidden', 'true');
+    document.body.append(cScrim);
+    pop.hidden = false; pop.tabIndex = -1; pop.setAttribute('aria-hidden', 'true'); pop.inert = true;
+    const place = () => {
+      if (window.innerWidth <= 640) { pop.style.top = ''; pop.style.right = ''; return; }
+      const r = cta.getBoundingClientRect();
+      pop.style.top = Math.round(r.bottom + 10) + 'px';
+      pop.style.right = Math.max(16, Math.round(window.innerWidth - r.right)) + 'px';
+    };
+    const setC = (open) => {
+      if (open) { if (window.__closeMenu) window.__closeMenu(); place(); }
+      cta.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('contact-open', open);
+      pop.classList.toggle('open', open);
+      pop.setAttribute('aria-hidden', String(!open)); pop.inert = !open;
+      if (open) setTimeout(() => pop.focus({ preventScroll: true }), 60);
+      else cta.focus({ preventScroll: true });
+    };
+    cta.addEventListener('click', (e) => { e.preventDefault(); setC(!pop.classList.contains('open')); });
+    cScrim.addEventListener('click', () => setC(false));
+    pop.querySelector('.cp-close').addEventListener('click', () => setC(false));
+    pop.addEventListener('click', (e) => { if (e.target.closest('.cp-item')) setTimeout(() => setC(false), 150); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pop.classList.contains('open')) setC(false); });
+    window.addEventListener('resize', () => { if (pop.classList.contains('open')) place(); });
+    // swipe down to close the bottom sheet on phones
+    let y0 = null;
+    pop.addEventListener('touchstart', (e) => { y0 = e.touches[0].clientY; }, { passive: true });
+    pop.addEventListener('touchend', (e) => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 60) setC(false); y0 = null; }, { passive: true });
+  }
+
   // Full-screen menu
   const menuBtn = document.querySelector('.menu-btn');
   const menu = document.getElementById('site-menu');

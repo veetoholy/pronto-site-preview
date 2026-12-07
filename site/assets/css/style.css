@@ -639,3 +639,7 @@ body.contact-open { overflow: hidden; }
 /* Footer uses the client's original logo (light-on-dark version) */
 .foot-brand img.foot-logo { height: auto; width: clamp(170px, 22vw, 230px); image-rendering: auto; }
 .foot-badge--mark img { width: 46px; height: auto; flex: none; }
+/* Tour pages: route line above a named tour's title */
+.tour-route { margin: .6rem 0 .4rem; font-size: .82rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .88); }
+/* Nine travellers photos: the first one large */
+@media (min-width: 761px) { .guest-grid--n9 figure:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; } }

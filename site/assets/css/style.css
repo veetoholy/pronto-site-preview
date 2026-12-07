@@ -636,3 +636,6 @@ body.contact-open .contact-scrim { opacity: 1; pointer-events: auto; }
 body.contact-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .contact-pop, .contact-pop.open, .cp-list li { transition: none !important; } }
 .contact-pop:focus { outline: none; }
+/* Footer uses the client's original logo (light-on-dark version) */
+.foot-brand img.foot-logo { height: auto; width: clamp(170px, 22vw, 230px); image-rendering: auto; }
+.foot-badge--mark img { width: 46px; height: auto; flex: none; }

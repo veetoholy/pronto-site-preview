@@ -656,3 +656,18 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .contact-pop { overscroll-behavior: contain; }
 .tour-route { text-transform: none; letter-spacing: .02em; font-size: 1rem; font-weight: 500; }
 @media (min-width: 761px) { .guest-grid--n11 figure.is-wide img { position: absolute; inset: 0; } }
+/* Privacy policy pages */
+.policy .wrap { max-width: 760px; }
+.policy h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin-top: .6rem; }
+.policy .lede { margin-top: 1.2rem; }
+.policy h2 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin: 2.6rem 0 .8rem; }
+.policy p, .policy li { font-size: 1.02rem; line-height: 1.65; }
+.policy p + p { margin-top: .8rem; }
+.policy ul { margin: .6rem 0 0; padding-left: 1.2rem; }
+.policy li + li { margin-top: .35rem; }
+.policy-lang { font-size: .95rem; color: #4b5566; }
+.policy-lang span { font-weight: 700; color: var(--ink); }
+.policy-date { margin-top: 2.6rem !important; color: #4b5566; font-size: .95rem; }
+.max-line { display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 44px; margin: 0; font-weight: 600; font-size: .95rem; }
+.max-line svg { width: 20px; height: 20px; }
+.max-line a { color: inherit; }

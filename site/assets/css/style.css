@@ -671,3 +671,15 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .max-line { display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 44px; margin: 0; font-weight: 600; font-size: .95rem; }
 .max-line svg { width: 20px; height: 20px; }
 .max-line a { color: inherit; }
+/* Baikonur photo grid */
+.bk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.6rem, 1.2vw, 1rem); margin-top: 2rem; }
+.bk-grid figure { margin: 0; position: relative; overflow: hidden; border-radius: 4px; aspect-ratio: 3 / 2; background: var(--mist); }
+.bk-grid figure:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+.bk-grid img { width: 100%; height: 100%; object-fit: cover; }
+.bk-grid figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.2rem .9rem .75rem; font-size: .85rem; line-height: 1.35; color: #fff; background: linear-gradient(0deg, rgba(6, 22, 56, .85), transparent); }
+@media (max-width: 760px) {
+  .bk-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+  .bk-grid::-webkit-scrollbar { display: none; }
+  .bk-grid figure, .bk-grid figure:first-child { flex: 0 0 85%; scroll-snap-align: start; aspect-ratio: 3 / 2; }
+}
+.gallery-track img[src*="bk-rollout"], .gallery-track img[src*="bk-engines"] { object-position: 72% center; }

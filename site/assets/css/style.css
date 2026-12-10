@@ -683,3 +683,19 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
   .bk-grid figure, .bk-grid figure:first-child { flex: 0 0 85%; scroll-snap-align: start; aspect-ratio: 3 / 2; }
 }
 .gallery-track img[src*="bk-rollout"], .gallery-track img[src*="bk-engines"] { object-position: 72% center; }
+
+/* Book this tour: button after the programme and sticky bar on phones */
+.book-after { margin-top: 2rem; }
+.book-after .btn { min-width: 240px; }
+.mobile-book { display: none; }
+@media (max-width: 960px) {
+  .mobile-book { display: flex; align-items: center; gap: 1rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: .6rem var(--gutter) calc(.6rem + env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(15,58,140,.08); transition: transform .25s ease; }
+  .mobile-book .btn { flex: 1; min-height: 48px; }
+  .mobile-book.is-hidden { transform: translateY(110%); }
+  .mb-price { display: grid; line-height: 1.15; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mb-price small { font-weight: 400; font-size: .8rem; color: var(--slate, #555); }
+  body:has(.mobile-book) .footer { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  .book-after { display: none; }
+}
+.enquire.is-flash { animation: book-flash 1.2s ease; }
+@keyframes book-flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(15,58,140,0); } 30% { box-shadow: 0 0 0 4px rgba(15,58,140,.35); } }

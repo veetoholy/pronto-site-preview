@@ -238,3 +238,23 @@
     window.addEventListener('pageshow', (e) => { if (e.persisted) document.body.classList.remove('leaving'); });
   }
 })();
+
+// Book this tour: hide the phone bar while the booking block is on screen
+(() => {
+  const bar = document.querySelector('[data-mobile-book]');
+  const book = document.getElementById('book');
+  if (!bar || !book || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([en]) => bar.classList.toggle('is-hidden', en.isIntersecting), { rootMargin: '0px 0px -10% 0px' }).observe(book);
+})();
+// If the booking block is already on screen (sticky on desktop), highlight it instead of jumping
+document.addEventListener('click', (ev) => {
+  const a = ev.target.closest('a[href="#book"]');
+  const book = document.getElementById('book');
+  if (!a || !book) return;
+  const r = book.getBoundingClientRect();
+  if (r.top >= 0 && r.bottom <= window.innerHeight) {
+    ev.preventDefault();
+    book.classList.remove('is-flash'); void book.offsetWidth; book.classList.add('is-flash');
+    book.querySelector('a.btn')?.focus({ preventScroll: true });
+  }
+});

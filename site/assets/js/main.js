@@ -82,50 +82,50 @@
   const syncAcc = () => accs.forEach((d) => { d.open = mq.matches; });
   syncAcc(); mq.addEventListener('change', syncAcc);
 
-  // Hero videos: muted background loop. Phones (iOS especially) pause inline video on their own:
-  // when it scrolls away, when the tab is hidden, in Low Power Mode. We restart it whenever that happens.
+  // Hero videos: muted background loop.
+  // Phones get a lighter 360p file, loading starts as soon as the page is parsed (not after every image),
+  // the video never takes touches (the page always scrolls), and it pauses while off screen.
   const videos = [...document.querySelectorAll('[data-hero-video]')];
   if (videos.length) {
     const wide = () => window.matchMedia('(min-width: 901px)').matches;
+    const conn = navigator.connection || {};
+    const lite = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
     const active = () => videos.filter((v) => v.src);
-    const kick = (v) => { if (!reduce.matches && document.visibilityState === 'visible') { v.muted = true; const p = v.play(); if (p) p.catch(() => {}); } };
+    const kick = (v) => {
+      if (reduce.matches || v._off || document.visibilityState !== 'visible') return;
+      v.muted = true; const pr = v.play(); if (pr) pr.catch(() => {});
+    };
     const start = () => {
-      if (reduce.matches) return;
+      if (reduce.matches || lite) return;   // poster only on Data Saver / 2G / reduced motion
       videos.forEach((v) => {
-        const src = v.dataset.src;
+        const src = (!wide() && v.dataset.srcMobile) || v.dataset.src;
         if (!src || v.src || (v.hasAttribute('data-bg') && !wide())) return;
         v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
         v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
-        v.disablePictureInPicture = true;
+        v.disablePictureInPicture = true; v.disableRemotePlayback = true;
+        v.preload = 'auto';
         v.src = src;
-        v.addEventListener('ended', () => { v.currentTime = 0; kick(v); });          // belt and braces for loop
-        v.addEventListener('pause', () => setTimeout(() => { if (v.paused) kick(v); }, 400));
-        v.addEventListener('stalled', () => kick(v));
-        v.addEventListener('canplay', () => kick(v), { once: true });
-        // If the phone refuses to play (Low Power Mode, in-app browsers, previews), never leave a frozen
-        // frame: show the poster with a slow drift instead, and switch back the moment playback starts.
         const fig = v.closest('figure') || v.parentElement;
         if (fig && v.poster) fig.style.setProperty('--poster', `url("${v.poster}")`);
         v.addEventListener('playing', () => fig && fig.classList.remove('video-blocked'));
-        let last = -1;
-        const watch = () => {
-          if (document.visibilityState !== 'visible') return;
-          const stuck = v.paused || v.currentTime === last;
-          last = v.currentTime;
-          if (fig) fig.classList.toggle('video-blocked', stuck);
-          if (stuck) kick(v);
-        };
-        setTimeout(() => { watch(); setInterval(watch, 2500); }, 3500);
+        v.addEventListener('pause', () => setTimeout(() => { if (v.paused) kick(v); }, 600));
+        v.addEventListener('canplay', () => kick(v), { once: true });
+        // If the phone refuses to play (Low Power Mode, in-app browsers), show the poster with a slow drift
+        setTimeout(() => { if (v.paused && fig) fig.classList.add('video-blocked'); }, 4000);
         kick(v);
       });
     };
-    if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
-    // back on screen, back to the tab, or first touch (Low Power Mode blocks autoplay until a tap)
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
     document.addEventListener('visibilitychange', () => active().forEach(kick));
     window.addEventListener('pageshow', () => active().forEach(kick));
-    ['touchstart', 'pointerdown', 'scroll'].forEach((ev) => window.addEventListener(ev, () => active().forEach((v) => v.paused && kick(v)), { passive: true }));
+    // Low Power Mode blocks autoplay until the first tap
+    ['touchend', 'pointerup'].forEach((ev) => window.addEventListener(ev, () => active().forEach((v) => v.paused && kick(v)), { passive: true, once: true }));
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting && en.target.paused) kick(en.target); }));
+      const io = new IntersectionObserver((es) => es.forEach((en) => {
+        const v = en.target; v._off = !en.isIntersecting;
+        if (!v.src) return;
+        if (v._off) v.pause(); else kick(v);
+      }));
       videos.forEach((v) => io.observe(v));
     }
     reduce.addEventListener('change', () => videos.forEach((v) => (reduce.matches ? v.pause() : kick(v))));

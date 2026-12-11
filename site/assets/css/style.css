@@ -699,3 +699,8 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 }
 .enquire.is-flash { animation: book-flash 1.2s ease; }
 @keyframes book-flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(15,58,140,0); } 30% { box-shadow: 0 0 0 4px rgba(15,58,140,.35); } }
+
+/* Background video never takes touches: the page always scrolls over it */
+.hero-sky, .hero-bg, .hero-bg *, .ridge figure.is-video, .ridge figure.is-video video { pointer-events: none; }
+.hero { touch-action: pan-y; }
+.ridge video { -webkit-user-select: none; user-select: none; }

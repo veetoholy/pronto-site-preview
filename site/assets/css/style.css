@@ -385,7 +385,7 @@ a.tag:hover { background: #dce7f6; }
 
 /* destination tiles: richer hover, scene stays in view */
 .dest-tile img { object-position: 50% 60%; }
-.dest-grid .dest-tile:first-child img { object-position: 50% 55%; }
+.dest-grid .dest-tile:first-child img { object-position: 50% 22%; }
 
 /* entrance: heading, text, then pictures; content stays visible without JS */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }

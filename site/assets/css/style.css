@@ -675,6 +675,8 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .bk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.6rem, 1.2vw, 1rem); margin-top: 2rem; }
 .bk-grid figure { margin: 0; position: relative; overflow: hidden; border-radius: 4px; aspect-ratio: 3 / 2; background: var(--mist); }
 .bk-grid figure:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+.bk-grid figure:first-child img { position: absolute; inset: 0; }
+@media (max-width: 760px) { .bk-grid figure:first-child img { position: static; } }
 .bk-grid img { width: 100%; height: 100%; object-fit: cover; }
 .bk-grid figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.2rem .9rem .75rem; font-size: .85rem; line-height: 1.35; color: #fff; background: linear-gradient(0deg, rgba(6, 22, 56, .85), transparent); }
 @media (max-width: 760px) {

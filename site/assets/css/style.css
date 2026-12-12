@@ -384,8 +384,8 @@ a.tag:hover { background: #dce7f6; }
 .section--mist + .has-horizon { margin-top: 0; }
 
 /* destination tiles: richer hover, scene stays in view */
-.dest-tile img { object-position: 50% 60%; }
-.dest-grid .dest-tile:first-child img { object-position: 50% 22%; }
+.dest-tile img { object-position: 50% 0; }
+.dest-grid .dest-tile:first-child img { object-position: 50% 0; }
 
 /* entrance: heading, text, then pictures; content stays visible without JS */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
@@ -706,3 +706,9 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .hero-sky, .hero-bg, .hero-bg *, .ridge figure.is-video, .ridge figure.is-video video { pointer-events: none; }
 .hero { touch-action: pan-y; }
 .ridge video { -webkit-user-select: none; user-select: none; }
+
+/* Banners with domes, spires and minarets: keep the tops in frame everywhere */
+img[src*="photos/moscow."], img[src*="photos/st-petersburg."], img[src*="photos/golden-ring."], img[src*="photos/kazan."],
+img[src*="photos/msk-red-square"], img[src*="photos/msk-golden-domes"], img[src*="photos/msk-manezhnaya"], img[src*="photos/msk-izmailovo"],
+img[src*="photos/msk-new-jerusalem"], img[src*="photos/kz-kul-sharif."], img[src*="photos/kz-temple-all-religions"], img[src*="photos/kz-sviyazhsk"],
+img[src*="photos/zk-vladimir-assumption"], img[src*="photos/zk-vladimir-cathedral"], img[src*="photos/zk-suzdal-convent"], img[src*="photos/zk-suzdal-wooden-church"] { object-position: 50% 0; }

@@ -714,3 +714,7 @@ img[src*="photos/msk-new-jerusalem"], img[src*="photos/kz-kul-sharif."], img[src
 img[src*="photos/zk-vladimir-assumption"], img[src*="photos/zk-vladimir-cathedral"], img[src*="photos/zk-suzdal-convent"], img[src*="photos/zk-suzdal-wooden-church"] { object-position: 50% 0; }
 
 img[src*="photos/spb-spilled-blood"], img[src*="photos/spb-kronstadt-cathedral"], img[src*="photos/spb-gothic-chapel"], img[src*="photos/yk-"] { object-position: 50% 0; }
+
+/* Wide desktop banner (picture wrapper): same layout as a plain hero image; building sits on the right */
+.page-hero > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+@media (min-width: 761px) { .page-hero > picture > img { object-position: 100% 0; } }

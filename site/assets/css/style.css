@@ -753,3 +753,11 @@ img[src*="photos/msk-summer-garden"] { object-position: 40% 50%; }
   /* iOS Safari: fill the vertical frame exactly, so tops of minarets and domes are never cut */
   .bk-grid--tall figure img, .bk-grid--tall figure:first-child img { position: absolute; inset: 0; width: 100%; height: 100%; }
 }
+/* Baikal photos: keep the ice, the rocks and the arches in frame when cropped to 3:2 */
+img[src*="photos/bw-ice-cascade"], img[src*="photos/bw-ice-stairway"] { object-position: 50% 70%; }
+img[src*="photos/bw-prayer-flags"] { object-position: 50% 85%; }
+img[src*="photos/bw-prayer-wheel"] { object-position: 50% 45%; }
+img[src*="photos/bw-campfire"] { object-position: 50% 60%; }
+img[src*="photos/bs-golden-hour"] { object-position: 50% 45%; }
+img[src*="photos/bs-pine-cliff"] { object-position: 50% 35%; }
+img[src*="photos/bs-turquoise-cove"] { object-position: 50% 40%; }

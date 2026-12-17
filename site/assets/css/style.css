@@ -712,3 +712,5 @@ img[src*="photos/moscow."], img[src*="photos/st-petersburg."], img[src*="photos/
 img[src*="photos/msk-red-square"], img[src*="photos/msk-golden-domes"], img[src*="photos/msk-manezhnaya"], img[src*="photos/msk-izmailovo"],
 img[src*="photos/msk-new-jerusalem"], img[src*="photos/kz-kul-sharif."], img[src*="photos/kz-temple-all-religions"], img[src*="photos/kz-sviyazhsk"],
 img[src*="photos/zk-vladimir-assumption"], img[src*="photos/zk-vladimir-cathedral"], img[src*="photos/zk-suzdal-convent"], img[src*="photos/zk-suzdal-wooden-church"] { object-position: 50% 0; }
+
+img[src*="photos/spb-spilled-blood"], img[src*="photos/spb-kronstadt-cathedral"], img[src*="photos/spb-gothic-chapel"], img[src*="photos/yk-"] { object-position: 50% 0; }

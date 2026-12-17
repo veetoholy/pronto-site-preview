@@ -718,3 +718,34 @@ img[src*="photos/spb-spilled-blood"], img[src*="photos/spb-kronstadt-cathedral"]
 /* Wide desktop banner (picture wrapper): same layout as a plain hero image; building sits on the right */
 .page-hero > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 @media (min-width: 761px) { .page-hero > picture > img { object-position: 100% 0; } }
+
+/* Focal points per photo (17 Dec): the main subject stays in frame in square tiles, 4:5 tour cards and vertical galleries on phones */
+img[src*="photos/baikonur."] { object-position: 50% 55%; }
+img[src*="photos/golden-ring."] { object-position: 50% 40%; }
+img[src*="photos/yk-rostov-kremlin"] { object-position: 50% 25%; }
+img[src*="photos/yk-yaroslavl-elijah"] { object-position: 50% 62%; }
+img[src*="photos/yk-holy-gates"] { object-position: 50% 72%; }
+img[src*="photos/yk-domes-roses"] { object-position: 50% 45%; }
+img[src*="photos/yk-white-cathedral"] { object-position: 50% 22%; }
+img[src*="photos/yk-monastery-roses"] { object-position: 50% 50%; }
+img[src*="photos/spb-peterhof-samson"] { object-position: 28% 50%; }
+img[src*="photos/zk-vladimir-assumption"] { object-position: 30% 0; }
+img[src*="photos/zk-suzdal-convent"] { object-position: 22% 0; }
+img[src*="photos/zk-suzdal-wooden-church"] { object-position: 42% 0; }
+img[src*="photos/zk-suzdal-boat"] { object-position: 62% 50%; }
+img[src*="photos/zk-suzdal-monastery"] { object-position: 40% 50%; }
+img[src*="photos/zk-gilded-doors"] { object-position: 45% 50%; }
+img[src*="photos/zk-river-churches"] { object-position: 72% 50%; }
+img[src*="photos/bk-cosmonauts"] { object-position: 45% 50%; }
+img[src*="photos/bk-soyuz-flag"] { object-position: 30% 50%; }
+img[src*="photos/bk-buran"] { object-position: 62% 50%; }
+img[src*="photos/bk-soyuz-capsule"] { object-position: 45% 50%; }
+img[src*="photos/kz-folk-ensemble"] { object-position: 42% 50%; }
+img[src*="photos/msk-summer-garden"] { object-position: 40% 50%; }
+
+/* Photo galleries of mostly vertical photos: vertical frames on phones */
+@media (max-width: 760px) {
+  .bk-grid--tall figure, .bk-grid--tall figure:first-child { flex: 0 0 72%; aspect-ratio: 3 / 4; }
+  /* traveler photos in the side-scrolling strip are always visible (no entrance fade that iOS can miss) */
+  .js .guest-grid figure.reveal { opacity: 1; transform: none; }
+}

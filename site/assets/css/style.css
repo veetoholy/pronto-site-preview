@@ -749,3 +749,7 @@ img[src*="photos/msk-summer-garden"] { object-position: 40% 50%; }
   /* traveler photos in the side-scrolling strip are always visible (no entrance fade that iOS can miss) */
   .js .guest-grid figure.reveal { opacity: 1; transform: none; }
 }
+@media (max-width: 760px) {
+  /* iOS Safari: fill the vertical frame exactly, so tops of minarets and domes are never cut */
+  .bk-grid--tall figure img, .bk-grid--tall figure:first-child img { position: absolute; inset: 0; width: 100%; height: 100%; }
+}

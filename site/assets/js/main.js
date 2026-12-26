@@ -1,6 +1,16 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Keep Tab inside an open dialog, so keyboard users don't land on the page behind it
+  const trapTab = (box, isOpen) => document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || !isOpen()) return;
+    const stops = [...box.querySelectorAll('a[href], button, input, summary')].filter((el) => el.offsetParent && getComputedStyle(el).visibility !== 'hidden');
+    if (!stops.length) return;
+    const first = stops[0], last = stops[stops.length - 1], at = document.activeElement;
+    if (e.shiftKey && (at === first || at === box || !box.contains(at))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (at === last || !box.contains(at))) { e.preventDefault(); first.focus(); }
+  });
+
   // "Plan a Trip": contact options panel
   const cta = document.querySelector('[data-contact]');
   const pop = document.getElementById('contact-panel');
@@ -24,6 +34,7 @@
       if (open) setTimeout(() => pop.focus({ preventScroll: true }), 60);
       else cta.focus({ preventScroll: true });
     };
+    trapTab(pop, () => pop.classList.contains('open'));
     cta.addEventListener('click', (e) => { e.preventDefault(); setC(!pop.classList.contains('open')); });
     cScrim.addEventListener('click', () => setC(false));
     pop.querySelector('.cp-close').addEventListener('click', () => setC(false));
@@ -50,8 +61,9 @@
       document.body.classList.toggle('menu-open', open);
       menu.classList.toggle('open', open);
       menu.setAttribute('aria-hidden', String(!open)); menu.inert = !open;
-      if (open) menu.scrollTop = 0; else menuBtn.focus({ preventScroll: true });
+      if (open) { menu.scrollTop = 0; setTimeout(() => closeBtn.focus({ preventScroll: true }), 60); } else menuBtn.focus({ preventScroll: true });
     };
+    trapTab(menu, () => menu.classList.contains('open'));
     window.__closeMenu = () => { if (menu.classList.contains('open')) setOpen(false); };
     scrim.addEventListener('click', () => setOpen(false));
     menuBtn.addEventListener('click', () => setOpen(true));
@@ -68,10 +80,10 @@
     const nav = menu.querySelector('.menu-nav');
     const items = [...results.querySelectorAll('li')];
     q.addEventListener('input', () => {
-      const v = q.value.trim().toLowerCase();
-      if (!v) { results.hidden = true; empty.hidden = true; nav.hidden = false; return; }
+      const v = q.value.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+      if (!v.length) { results.hidden = true; empty.hidden = true; nav.hidden = false; return; }
       let n = 0;
-      items.forEach((li) => { const m = li.firstElementChild.dataset.q.includes(v); li.hidden = !m; if (m) n++; });
+      items.forEach((li) => { const words = li.firstElementChild.dataset.q.split(' '); const m = v.every((x) => words.some((w) => w.startsWith(x))); li.hidden = !m; if (m) n++; });
       results.hidden = n === 0; empty.hidden = n !== 0; nav.hidden = true;
     });
   }
@@ -142,13 +154,38 @@
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
-    targets.forEach((el) => {
+    const below = [...targets].filter((el) => el.getBoundingClientRect().top > innerHeight * .92); // what is already on screen shows at once
+    below.forEach((el) => {
       const i = [...el.parentElement.children].indexOf(el);
       el.style.setProperty('--d', `${Math.min(i, 5) * 80}ms`);
       el.classList.add('reveal');
       io.observe(el);
     });
   }
+
+  // Programme: open or close every day at once
+  document.querySelectorAll('.days-all').forEach((b) => {
+    const days = [...b.parentElement.querySelectorAll('details.day')];
+    if (days.length < 2) return;
+    b.hidden = false;
+    const sync = () => { const all = days.every((d) => d.open); b.textContent = all ? 'Close all days' : 'Open all days'; b.setAttribute('aria-expanded', String(all)); };
+    b.addEventListener('click', () => { const open = !days.every((d) => d.open); days.forEach((d) => { d.open = open; }); sync(); });
+    days.forEach((d) => d.addEventListener('toggle', sync));
+    sync();
+  });
+  // Printed programmes show every day
+  window.addEventListener('beforeprint', () => document.querySelectorAll('details.day').forEach((d) => { d.open = true; }));
+
+  // Later slides of a gallery load once the gallery is on screen, so phones don't download every photo up front
+  const wake = (g) => g.querySelectorAll('img[data-src]').forEach((img) => {
+    if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+    img.src = img.dataset.src; img.removeAttribute('data-src'); img.removeAttribute('data-srcset');
+  });
+  const galleries = document.querySelectorAll('.gallery');
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { wake(en.target); seen.unobserve(en.target); } }), { threshold: .25 });
+    galleries.forEach((g) => { seen.observe(g); g.addEventListener('focusin', () => wake(g), { once: true }); });
+  } else galleries.forEach(wake);
 
   // Tour card galleries
   document.querySelectorAll('.gallery').forEach((g) => {

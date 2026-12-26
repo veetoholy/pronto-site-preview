@@ -822,8 +822,11 @@ img[src*="photos/msk-husky-dog"] { object-position: 100% 40%; }
 @media (min-width: 1001px) {
   .page-hero--wide .wrap { min-height: clamp(420px, 50vw, min(82svh, 1000px)); padding-block: 3rem; }
   .page-hero--wide h1 { max-width: min(100%, max(26rem, min(40vw, 40rem))); }
-  .page-hero--wide .lede { max-width: min(32rem, 42vw); }
+  .page-hero--wide .lede, .page-hero--wide .tour-route { max-width: min(32rem, 42vw); }
   .page-hero--wide::after { background: linear-gradient(90deg, rgba(8, 24, 60, .7) 0%, rgba(8, 24, 60, .56) 34%, rgba(8, 24, 60, 0) 62%), linear-gradient(0deg, rgba(8, 24, 60, .5) 0%, rgba(8, 24, 60, 0) 50%); }
+}
+@media (min-width: 1001px) and (max-width: 1200px), (min-width: 1700px) {  /* the title reaches further right here */
+  .page-hero--wide::after { background: linear-gradient(90deg, rgba(8, 24, 60, .72) 0%, rgba(8, 24, 60, .58) 42%, rgba(8, 24, 60, 0) 70%), linear-gradient(0deg, rgba(8, 24, 60, .5) 0%, rgba(8, 24, 60, 0) 50%); }
 }
 .page-hero--wide + .section { padding-top: clamp(1.5rem, 4vw, 3.5rem); }
 .tour-layout .gallery--even .slide { display: flex; aspect-ratio: 3 / 2; gap: 6px; background: var(--snow); }

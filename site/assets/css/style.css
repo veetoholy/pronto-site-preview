@@ -807,3 +807,30 @@ img[src*="photos/msk-husky-dog"] { object-position: 100% 40%; }
   .header, .mobile-book, .days-all, .gallery-nav, .foot-badges, .contact-pop, .site-menu { display: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* 26 Dec: tour pages with cut-to-frame photos (src/photos.py, src/photos.json) */
+/* Phones and tablets: the photo stands above the title, so text never covers it. Computers: the title sits in the calm lower left. */
+.page-hero--wide > picture > img { object-position: var(--pos); }
+@media (max-width: 1000px) {
+  .page-hero--wide > picture { position: relative; display: block; overflow: hidden; }
+  .page-hero--wide > picture > img { display: block; position: static; height: auto; aspect-ratio: 2; }
+  .page-hero--wide > picture::after { content: ""; position: absolute; inset: auto 0 -1px; height: 30%; background: linear-gradient(0deg, var(--altitude), transparent); }
+  .page-hero--wide::after { content: none; }
+  .page-hero--wide .wrap { min-height: 0; padding-block: .5rem 2rem; }
+}
+@media (max-width: 760px) { .page-hero--wide > picture > img { aspect-ratio: 5 / 4; object-position: var(--pos-m); } }
+@media (min-width: 1001px) {
+  .page-hero--wide .wrap { min-height: clamp(420px, 50vw, min(82svh, 1000px)); padding-block: 3rem; }
+  .page-hero--wide h1 { max-width: min(100%, max(26rem, min(40vw, 40rem))); }
+  .page-hero--wide .lede { max-width: min(32rem, 42vw); }
+  .page-hero--wide::after { background: linear-gradient(90deg, rgba(8, 24, 60, .7) 0%, rgba(8, 24, 60, .56) 34%, rgba(8, 24, 60, 0) 62%), linear-gradient(0deg, rgba(8, 24, 60, .5) 0%, rgba(8, 24, 60, 0) 50%); }
+}
+.page-hero--wide + .section { padding-top: clamp(1.5rem, 4vw, 3.5rem); }
+.tour-layout .gallery--even .slide { display: flex; aspect-ratio: 3 / 2; gap: 6px; background: var(--snow); }
+.gallery--even .pic { position: relative; flex: 1 1 0; min-width: 0; height: 100%; background: var(--mist); }
+.gallery--even .pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+@media (max-width: 760px) {
+  .gallery--even.gallery--tall .slide { display: contents; }
+  .gallery--even.gallery--tall .pic { flex: 0 0 100%; height: auto; aspect-ratio: 3 / 4; scroll-snap-align: start; }
+}
+.tour-layout > * { min-width: 0; }

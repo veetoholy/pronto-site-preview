@@ -191,7 +191,11 @@
   document.querySelectorAll('.gallery').forEach((g) => {
     const track = g.querySelector('.gallery-track');
     const count = g.querySelector('.gallery-count');
-    const total = track.children.length;
+    const nav = g.querySelector('.gallery-nav');
+    // Counted from the width: a pair of vertical photos is one slide on computers and two on phones
+    let total = 1;
+    const measure = () => { total = Math.max(1, Math.round(track.scrollWidth / track.clientWidth)); if (nav) nav.hidden = total < 2; };
+    measure(); window.addEventListener('resize', measure);
     const index = () => Math.round(track.scrollLeft / track.clientWidth);
     const update = () => { if (count) count.textContent = `${index() + 1} / ${total}`; };
     g.querySelectorAll('[data-dir]').forEach((b) => b.addEventListener('click', () => {
